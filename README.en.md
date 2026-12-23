@@ -81,7 +81,7 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
 
 ## Installation
 
-1. Download **`AutoSOP-v0.1.0.zip`** from **[Releases](https://github.com/holdenwu99-cpu/autosop/releases/latest)** and extract the `dist` folder.
+1. Download **`AutoSOP-v0.1.0.zip`** from **[Releases](https://github.com/itskoda-lab/autosop/releases/latest)** and extract the `dist` folder.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted `dist` folder.

@@ -81,7 +81,7 @@
 
 ## 安装使用
 
-1. 前往本仓库 **[Releases](https://github.com/holdenwu99-cpu/autosop/releases/latest)** 下载 **`AutoSOP-v0.1.0.zip`** 并解压得到 `dist` 文件夹。
+1. 前往本仓库 **[Releases](https://github.com/itskoda-lab/autosop/releases/latest)** 下载 **`AutoSOP-v0.1.0.zip`** 并解压得到 `dist` 文件夹。
 2. 打开 Chrome 访问 `chrome://extensions`（Edge 访问 `edge://extensions`）。
 3. 开启右上角 **「开发者模式」**。
 4. 点击 **「加载已解压的扩展程序」**，选择解压后的 `dist` 文件夹即可使用。
