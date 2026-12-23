@@ -1,19 +1,20 @@
 <div align="center">
   <img src="./public/icons/icon-128.png" width="84" height="84" alt="AutoSOP Logo" />
   <h1>AutoSOP</h1>
-  <p><strong>Record clicks into step-by-step SOP guides with live redaction. 100% local, zero uploads.</strong></p>
+  <p><strong>Just click through your workflow — AutoSOP builds the step-by-step guide for you.</strong></p>
+  <p>No more jumping between screenshot tools, image editors, and Word/Docs.</p>
 
   <p>
     <a href="./README.md">简体中文</a> ·
-    <a href="#features">Features</a> ·
+    <a href="#3-step-workflow">How It Works</a> ·
     <a href="#screenshots">Screenshots</a> ·
     <a href="#installation">Installation</a> ·
-    <a href="#development">Development</a>
+    <a href="#highlights">Highlights</a>
   </p>
 
   <p>
-    <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-4f46e5" />
-    <img alt="Privacy First" src="https://img.shields.io/badge/Privacy-100%25%20Local-10b981" />
+    <img alt="Chrome & Edge" src="https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-4f46e5" />
+    <img alt="Offline First" src="https://img.shields.io/badge/Data-100%25%20Local-10b981" />
     <img alt="i18n" src="https://img.shields.io/badge/i18n-English%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0ea5e9" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-slate" />
   </p>
@@ -21,39 +22,50 @@
 
 ---
 
-**AutoSOP** is a privacy-first, open-source **Chrome & Microsoft Edge (Manifest V3)** extension that turns your browser clicks into clean, shareable Standard Operating Procedures (SOPs). Sensitive data is blurred locally *before* every screenshot—no cloud uploads, no accounts, and no telemetry.
+## Why AutoSOP?
 
-## Features
+Creating a visual guide or SOP used to mean juggling three different apps: take a screenshot, paste it into an editor, draw a circle, add a step number, type a caption, repeat 15 times.
 
-- **Automatic Step Capture**: Tracks click coordinates and element semantics (buttons, links, inputs, tabs) to generate concise step titles. Seamlessly follows same-tab navigations and `target="_blank"` tabs with unlimited steps.
-- **Non-Destructive Live Redaction**: Uses `TreeWalker` + `Range.getClientRects()` to draw blur or solid masks in a top-level Shadow DOM overlay without mutating host DOM text nodes (React/Vue safe). Detects 7 categories out of the box:
-  - Email addresses
-  - Phone numbers (international & China mobile)
-  - 18-digit Chinese National IDs (GB 11643-1999 checksum validated)
-  - Bank & credit card numbers (Luhn validated)
-  - API keys, GitHub tokens, AWS keys, JWTs, Bearer tokens & secret URL query params
-  - Private RFC1918 IPv4 addresses (`10.x`, `172.16-31.x`, `192.168.x`)
-  - Password inputs and sensitive `autocomplete` fields
-- **Manual Pick Blur & Site Memory**: Click any element in Pick Blur mode to mask it and remember the CSS selector per domain (click again to unblur). Manage saved rules from the Popup or Studio.
-- **Local Studio Editor**: Backed by **IndexedDB (Dexie)** with full-text search, drag-and-drop step reordering, editable titles/notes, and global toggles for **Show URLs** and **Show Redaction Note**.
-- **Paste Screenshots & Click Markers**: Press `Ctrl+V` (`Cmd+V` on macOS) anytime in Studio to paste OS screenshots (e.g. Save As dialogs) or insert local images, then place/reposition/remove numbered click markers in one click.
-- **Non-Destructive Canvas Annotator**: Add blackout boxes, pixel mosaic, highlight frames, arrows, free crops, and **Smart Zoom (1.5x / 2x click-centered crop)** with undo support without overwriting original screenshots.
-- **Offline Multi-Format Exports**:
-  - **Markdown** (`.zip` with `guide.md` + `images/`, or single-file base64)
-  - **Offline Single-File HTML** (clickable hyperlinks, XSS-escaped)
-  - **Word (`.docx`)** (A4 generous margins, hyperlinks, page-number footers, atomic non-splitting step cards)
-  - **Print-ready Vector PDF** (exact color preservation, clickable links, non-splitting cards)
-- **Bilingual UI (i18n)**: Full **English** and **Simplified Chinese** support with automatic browser language detection, singular/plural grammar handling, and live cross-tab sync.
+With **AutoSOP**, you simply **walk through the webpage as usual**. Every click automatically captures a clean screenshot, adds a numbered click indicator, and writes the step title—ready to export straight to **Word, PDF, Markdown, or offline HTML**.
+
+## 3-Step Workflow
+
+1. **Start recording**: Click the AutoSOP icon and hit **Start Recording Guide**.
+2. **Click normally**: Navigate the page as usual (works across page loads and new tabs; pause or snap manually anytime from the floating bar).
+3. **Finish & export**: Click **Done** → tweak any title or note in the Studio → export to **Word (`.docx`), PDF, Markdown, or offline HTML**.
+
+---
+
+## Highlights
+
+### Core Workflow: Turn Clicks into Ready-to-Share SOPs
+- **Automatic step capture**: Captures each click with a readable title generated from the button/link/input you interacted with (unlimited steps).
+- **Non-obstructing click markers**: Lightweight hollow target ring + compact corner badge keeps button labels readable.
+- **Fast editing & layout control**:
+  - Drag and drop to reorder steps, edit titles and notes inline;
+  - Global **Show URLs** and **Show Redaction Note** toggles;
+  - Press `Ctrl+V` (`Cmd+V` on macOS) anytime in Studio to paste OS screenshots (e.g. Save As dialogs) or insert local images—and **add, move, or remove click markers** right on those screenshots.
+- **Multi-format offline exports**:
+  - **Word (`.docx`)**: Generous A4 margins, clickable hyperlinks, page numbers, atomic non-splitting step cards;
+  - **PDF**: Crisp vector output with preserved colors, clickable links, and non-splitting step cards;
+  - **Markdown**: `.zip` (`guide.md` + `images/`) or single-file inline base64;
+  - **Offline HTML**: One self-contained file anyone can open in a browser.
+- **Built-in annotator**: Blackout, pixel mosaic, highlight box, arrow, free crop, and **Smart Zoom (1.5x / 2x click focus)** right inside Studio—non-destructive and undoable.
+
+### Nice-to-Have Extras: Built-in Privacy & Bilingual UI
+- **Auto-redact before capture**: Automatically blurs emails, phone numbers, IDs, card numbers, API keys/tokens, internal IPs, and password fields without breaking the page DOM. Also includes **Pick Blur** (click any element to blur/unblur and remember per domain).
+- **100% local, zero uploads**: Everything stays in your browser (`IndexedDB` & `chrome.storage.local`). No account, no cloud, no analytics.
+- **English & Simplified Chinese**: Auto-detects browser language with one-click live switching across the popup, Studio, floating bar, and exported documents.
 
 ---
 
 ## Screenshots
 
-### 1. Live Redaction & Floating Recording Bar
+### 1. Walk through the page (with optional live redaction)
 
 ![Live redaction demo](./docs/screenshots/demo-redaction.png)
 
-### 2. Local Studio Editor & Offline Exports
+### 2. Local Studio: tweak steps, annotate, and export
 
 ![AutoSOP Studio](./docs/screenshots/studio-zh.png)
 
@@ -76,24 +88,30 @@
 
 ## Installation
 
-1. Download the latest `AutoSOP-v0.1.0.zip` from **Releases** and extract it (or run `npm run build` locally to generate `dist/`).
-2. Open `chrome://extensions` (or `edge://extensions` in Edge).
+1. Download **`AutoSOP-v0.1.0.zip`** from **[Releases](https://github.com/holdenwu99-cpu/autosop/releases/latest)** and extract the `dist` folder.
+2. Open `chrome://extensions` (or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted `dist` folder.
 
-> Works identically on **Windows** and **macOS** Chrome/Edge (shortcut hints automatically adapt between `Ctrl` and `Cmd`).
+> Works identically on **Windows** and **macOS** Chrome/Edge (shortcut hints auto-adapt between `Ctrl` and `Cmd`).
 
-## Development
+---
+
+<details>
+<summary><b>For Developers: Local Build</b></summary>
 
 Requirements: **Node.js >= 20**, **npm**
 
 ```bash
 npm install
-npm run generate-icons
 npm run typecheck
 npm test
-npm run build
+npm run build   # outputs to dist/
 ```
+
+Stack: TypeScript · React 19 · Tailwind CSS v4 · Vite 6 · Manifest V3 · Dexie.js · JSZip · `docx` · Vitest
+
+</details>
 
 ## License
 
