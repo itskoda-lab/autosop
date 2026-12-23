@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AutoSOP - 自动 SOP 成册"
+  },
+  "extTitle": {
+    "message": "AutoSOP - 自动 SOP 成册"
+  },
+  "extDescription": {
+    "message": "一键录制网页操作自动生成图文 SOP 手册，内置敏感信息打码，纯本地零上传，支持多格式导出。"
+  }
+}
