@@ -7,9 +7,8 @@
   <p>
     <a href="./README.en.md">English</a> ·
     <a href="#使用只需-3-步">3 步上手</a> ·
-    <a href="#界面与效果展示">界面展示</a> ·
-    <a href="#安装使用">安装使用</a> ·
-    <a href="#功能亮点">功能亮点</a>
+    <a href="#功能亮点">功能亮点</a> ·
+    <a href="#安装使用">安装使用</a>
   </p>
 
   <p>
@@ -30,9 +29,25 @@
 
 ## 使用只需 3 步
 
-1. **开始录制**：点击浏览器右上角 AutoSOP 图标 → **「开始录制操作手册」**。
-2. **正常操作网页**：像平时一样点击按钮、链接、切换标签页（支持跨页和新标签页跳转，无需手动截图，右下角悬浮条可随时暂停 / 手动补截）。
-3. **完成并导出**：点击悬浮条 **「完成」** → 在自动打开的编辑器里简单调整标题或备注 → 一键导出为 **Word (`.docx`) / PDF / Markdown / 离线 HTML**。
+### 第 1 步：开始录制
+
+点击浏览器右上角 AutoSOP 图标，点击 **「开始录制操作手册」**（按需开关自动打码或切换语言）。
+
+<p align="center">
+  <img src="./docs/screenshots/popup-zh.png" width="380" alt="第 1 步：点击开始录制操作手册" />
+</p>
+
+### 第 2 步：正常操作网页
+
+像平时一样点击按钮、链接、切换标签页（支持跨页和新标签页跳转，无需手动截图；右下角悬浮条可随时暂停、点选打码或手动补截）。
+
+![第 2 步：正常操作网页并自动记录步骤](./docs/screenshots/demo-redaction.png)
+
+### 第 3 步：完成并一键导出
+
+点击悬浮条 **「完成」** → 在自动打开的编辑器里微调步骤标题、补充备注或标注 → 一键导出为 **Word (`.docx`) / PDF / Markdown / 离线 HTML**。
+
+![第 3 步：在本地编辑器中微调并导出手册](./docs/screenshots/studio-zh.png)
 
 ---
 
@@ -57,32 +72,10 @@
 - **100% 本地零上传**：所有截图与手册仅保存在本机浏览器中，不用注册账号、无云端上传、无统计遥测。
 - **中英文双语界面**：自动跟随浏览器语言，弹窗、编辑器、悬浮条与导出文档均支持一键切换 **简体中文 / English**。
 
----
-
-## 界面与效果展示
-
-### 1. 网页中正常点击即可录制（内置实时隐私打码）
-
-![网页录制与悬浮控制条](./docs/screenshots/demo-redaction.png)
-
-### 2. 本地编辑器：微调步骤、补充标注、一键多格式导出
-
-![AutoSOP 本地编辑器](./docs/screenshots/studio-zh.png)
-
-### 3. 双语弹窗界面（简体中文 / English）
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./docs/screenshots/popup-zh.png" alt="简体中文弹窗" /><br />
-      <sub>简体中文</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./docs/screenshots/popup-en.png" alt="English Popup" /><br />
-      <sub>English</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="./docs/screenshots/popup-en.png" width="340" alt="English UI Preview" /><br />
+  <sub>English 界面预览</sub>
+</p>
 
 ---
 

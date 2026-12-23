@@ -7,9 +7,8 @@
   <p>
     <a href="./README.md">简体中文</a> ·
     <a href="#3-step-workflow">How It Works</a> ·
-    <a href="#screenshots">Screenshots</a> ·
-    <a href="#installation">Installation</a> ·
-    <a href="#highlights">Highlights</a>
+    <a href="#highlights">Highlights</a> ·
+    <a href="#installation">Installation</a>
   </p>
 
   <p>
@@ -30,9 +29,25 @@ With **AutoSOP**, you simply **walk through the webpage as usual**. Every click 
 
 ## 3-Step Workflow
 
-1. **Start recording**: Click the AutoSOP icon and hit **Start Recording Guide**.
-2. **Click normally**: Navigate the page as usual (works across page loads and new tabs; pause or snap manually anytime from the floating bar).
-3. **Finish & export**: Click **Done** → tweak any title or note in the Studio → export to **Word (`.docx`), PDF, Markdown, or offline HTML**.
+### Step 1: Start recording
+
+Click the AutoSOP icon in your toolbar and hit **Start Recording Guide** (toggle auto-redaction or switch language anytime).
+
+<p align="center">
+  <img src="./docs/screenshots/popup-en.png" width="380" alt="Step 1: Start recording guide" />
+</p>
+
+### Step 2: Click normally
+
+Navigate the page as usual—no manual screenshots needed. Works across page loads and new tabs; pause, pick blur, or snap manually anytime from the floating bar.
+
+![Step 2: Walk through the page and auto-capture steps](./docs/screenshots/demo-redaction.png)
+
+### Step 3: Finish & export
+
+Click **Done** → tweak titles, notes, or annotations in the local Studio → export straight to **Word (`.docx`), PDF, Markdown, or offline HTML**.
+
+![Step 3: Review and export in AutoSOP Studio](./docs/screenshots/studio-zh.png)
 
 ---
 
@@ -57,32 +72,10 @@ With **AutoSOP**, you simply **walk through the webpage as usual**. Every click 
 - **100% local, zero uploads**: Everything stays in your browser (`IndexedDB` & `chrome.storage.local`). No account, no cloud, no analytics.
 - **English & Simplified Chinese**: Auto-detects browser language with one-click live switching across the popup, Studio, floating bar, and exported documents.
 
----
-
-## Screenshots
-
-### 1. Walk through the page (with optional live redaction)
-
-![Live redaction demo](./docs/screenshots/demo-redaction.png)
-
-### 2. Local Studio: tweak steps, annotate, and export
-
-![AutoSOP Studio](./docs/screenshots/studio-zh.png)
-
-### 3. Bilingual Popup UI
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./docs/screenshots/popup-en.png" alt="English Popup" /><br />
-      <sub>English</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./docs/screenshots/popup-zh.png" alt="Simplified Chinese Popup" /><br />
-      <sub>简体中文</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="./docs/screenshots/popup-zh.png" width="340" alt="Simplified Chinese UI Preview" /><br />
+  <sub>简体中文 UI preview</sub>
+</p>
 
 ---
 
