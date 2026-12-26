@@ -17,6 +17,9 @@
     <img alt="i18n" src="https://img.shields.io/badge/i18n-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20English-0ea5e9" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-slate" />
   </p>
+
+  <br />
+  <img src="./docs/screenshots/demo-zh.gif" width="820" alt="AutoSOP 实操演示：点几下自动生成 10 步图文操作手册" />
 </div>
 
 ---
@@ -78,6 +81,10 @@
 </p>
 
 ---
+
+## 下一步更新
+
+> 🐾 **Microsoft Edge 扩展商店**：安装包和商店资料都已经乖乖准备好啦，目前正卡在开发者账号审核中……微软审核真的好慢啊，每天都在后台探头刷新等通过 (｡•́︿•̀｡)⏳ 审核一过就立刻上架并更新一键安装链接！
 
 ## 安装使用
 

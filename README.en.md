@@ -17,6 +17,9 @@
     <img alt="i18n" src="https://img.shields.io/badge/i18n-English%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0ea5e9" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-slate" />
   </p>
+
+  <br />
+  <img src="./docs/screenshots/demo-en.gif" width="820" alt="AutoSOP Demo: Click through any webpage to auto-generate a 10-step SOP guide" />
 </div>
 
 ---
@@ -78,6 +81,10 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
 </p>
 
 ---
+
+## What's Next
+
+> 🐾 **Microsoft Edge Add-ons**: The package and store listing are all packed and ready — just waiting on Microsoft's developer account review right now… Microsoft's review is *sooo* slow, still peeking at the dashboard every day (｡•́︿•̀｡)⏳ One-click store install link coming the moment it's approved!
 
 ## Installation
 
