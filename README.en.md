@@ -82,6 +82,19 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
 
 ---
 
+## How AutoSOP Compares
+
+| Feature | **AutoSOP (Open Source)** | Cloud Tools (e.g., Scribe / Tango) |
+| :--- | :---: | :---: |
+| **Pricing & Step Limits** | **100% Free, unlimited steps** | Paid subscriptions for Pro exports & features |
+| **Data Privacy** | **100% Local, zero cloud uploads** | Screenshots & steps uploaded to cloud servers |
+| **Account Required** | **No account, no telemetry** | Sign-up & login required |
+| **Word / PDF / MD / HTML Export** | **All free & offline** | `.docx` & branded PDF often paywalled |
+| **Pre-Capture Auto-Redaction** | **Built-in free + per-site Pick Blur** | Often Pro-only or manual post-blur |
+| **Bilingual UI** | **Native English & Simplified Chinese** | Mostly English-only |
+
+---
+
 ## What's Next
 
 > 🐾 **Microsoft Edge Add-ons**: The package and store listing are all packed and ready — just waiting on Microsoft's developer account review right now… Microsoft's review is *sooo* slow, still peeking at the dashboard every day (｡•́︿•̀｡)⏳ One-click store install link coming the moment it's approved!

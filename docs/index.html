@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSOP — Click to Build Step-by-Step SOP Guides | 100% Local &amp; Free</title>
+  <meta name="description" content="Free, open-source, 100% local Chrome &amp; Edge extension that turns browser clicks into polished Word, PDF, Markdown, and offline HTML SOP guides with live pre-capture redaction." />
+  <meta property="og:title" content="AutoSOP — Auto SOP Guide Builder (100% Local &amp; Free)" />
+  <meta property="og:description" content="Just click through your workflow — AutoSOP captures screenshots, numbers every click, redacts sensitive data locally, and exports to Word, PDF, Markdown &amp; HTML." />
+  <meta property="og:image" content="https://itskoda-lab.github.io/autosop/screenshots/demo-en.gif" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='16' width='24' height='5' rx='2.5' fill='%23fff'/%3E%3Crect x='14' y='27' width='36' height='5' rx='2.5' fill='%23e0e7ff'/%3E%3Crect x='14' y='38' width='28' height='5' rx='2.5' fill='%23c7d2fe'/%3E%3Ccircle cx='48' cy='46' r='10' fill='%23ef4444' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --radius: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 50px -15px rgba(79, 70, 229, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Sans SC', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { border-color: #cbd5e1; background: var(--bg-soft); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-soft); border-color: #cbd5e1; }
+    .btn-lg { padding: 13px 24px; font-size: 15px; border-radius: 12px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79, 70, 229, 0.12), transparent 70%);
+      text-align: center;
+    }
+    .pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+    }
+    .pill-green {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .edge-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 36px;
+    }
+    .demo-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      background: #0f172a;
+    }
+    .demo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .sec-soft { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+    .sec-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    /* 3 Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+    .step-card h3 { font-size: 18px; font-weight: 700; }
+    .step-card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Features Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .feat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.12);
+    }
+    .feat-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+    .feat-ico.green { background: var(--emerald-soft); color: var(--emerald); }
+    .feat-card h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .feat-card p { font-size: 14px; color: var(--muted); }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+    thead th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .col-highlight {
+      background: rgba(79, 70, 229, 0.04);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    thead th.col-highlight {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Install Box */
+    .install-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .install-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .install-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .install-badge {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--primary);
+    }
+    .install-preview {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.16);
+      background: #fff;
+    }
+    .install-preview img { display: block; width: 100%; height: auto; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .steps-grid, .feat-grid, .install-card { grid-template-columns: 1fr; }
+      .install-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>AutoSOP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#workflow" data-i18n="nav_workflow">3 步上手</a>
+        <a href="#features" data-i18n="nav_features">功能亮点</a>
+        <a href="#compare" data-i18n="nav_compare">产品对比</a>
+        <a href="#install" data-i18n="nav_install">安装使用</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="langLabel">English</span>
+        </button>
+        <a class="btn btn-primary" href="https://github.com/itskoda-lab/autosop/releases/latest" target="_blank" rel="noopener" data-i18n="nav_download">免费下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill-row">
+          <span class="pill">Chrome &amp; Edge · Manifest V3</span>
+          <span class="pill pill-green" data-i18n="pill_local">100% 本地运行 · 零云端上传</span>
+          <span class="pill" data-i18n="pill_mit">MIT 开源免费</span>
+        </div>
+        <h1 data-i18n-html="hero_title">在网页里正常点几下，<br /><span class="accent">自动生成图文操作手册</span></h1>
+        <p class="hero-sub" data-i18n="hero_sub">告别「截图 → 贴图 → 画框标序号 → 写文字 → 排版」的反复切换。每点一下自动截图标号、敏感信息实时打码，一键导出 Word / PDF / Markdown / 离线 HTML。</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/itskoda-lab/autosop/releases/latest" target="_blank" rel="noopener" data-i18n="cta_download">下载最新版本 (v0.1.0)</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/itskoda-lab/autosop" target="_blank" rel="noopener" data-i18n="cta_github">查看 GitHub 源码</a>
+        </div>
+
+        <div class="edge-note" data-i18n="edge_note">🐾 Microsoft Edge 扩展商店：资料已就绪，正在等开发者账号审核通过……微软审核真的好慢啊 (｡•́︿•̀｡)⏳</div>
+
+        <div class="demo-wrap">
+          <img id="heroGif" src="./screenshots/demo-zh.gif" alt="AutoSOP Demo" />
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="sec-soft">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="wf_kicker">HOW IT WORKS</div>
+          <h2 data-i18n="wf_title">把「做操作手册」压缩到 3 步</h2>
+          <p data-i18n="wf_sub">不用学复杂软件，你只需要把业务流程正常走一遍</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3 data-i18n="s1_t">点击开始录制</h3>
+            <p data-i18n="s1_d">点开浏览器右上角 AutoSOP 图标，点击「开始录制操作手册」，可随时开关自动打码或切换中英文。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3 data-i18n="s2_t">正常操作网页</h3>
+            <p data-i18n="s2_d">像平时一样点击按钮、链接、输入表单或切换标签页。每点一下自动截图、标注空心编号环并生成步骤标题。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3 data-i18n="s3_t">微调并一键导出</h3>
+            <p data-i18n="s3_d">点击悬浮条「完成」，在本地编辑器里快速排序、补图或标注，一键导出为 Word、PDF、Markdown 或离线 HTML。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="ft_kicker">HIGHLIGHTS</div>
+          <h2 data-i18n="ft_title">为真实办公与教程编写打磨</h2>
+          <p data-i18n="ft_sub">核心体验顺滑高效，隐私保护与双语支持开箱即用</p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card">
+            <div class="feat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3 data-i18n="f1_t">轻量空心环 · 不挡文字</h3>
+            <p data-i18n="f1_d">细空心定位环搭配右上角小号数字角标，精准标出点击位置，绝不遮挡按钮本身文字，支持无限步数跨页续录。</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 data-i18n="f2_t">4 种格式全免费离线导出</h3>
+            <p data-i18n="f2_d">Word (.docx) 带 A4 宽边距、超链接与单步防跨页；矢量 PDF 清晰保真；Markdown (.zip / 单文件) 与离线 HTML 随时分享。</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 data-i18n="f3_t">内置标注器 + 粘贴系统截图</h3>
+            <p data-i18n="f3_d">支持涂黑、马赛克、高亮框、箭头、自由裁剪与 Smart Zoom 点击聚焦；按 Ctrl+V / Cmd+V 可随时补贴系统截图并补加选点。</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 data-i18n="f4_t">截图前自动打码 + 点选记忆</h3>
+            <p data-i18n="f4_d">自动识别并模糊邮箱、手机号、银行卡、API 密钥、内网 IP 与密码框；支持手动「点选打码」按站点记忆，再点即可取消。</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-i18n="f5_t">100% 本地零上传</h3>
+            <p data-i18n="f5_d">所有截图与手册均存在本机浏览器 IndexedDB 中，无需登录账号、无云端服务器、无统计遥测，企业内网也能放心用。</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 data-i18n="f6_t">中英文双语 · Win / Mac 通用</h3>
+            <p data-i18n="f6_d">自动匹配浏览器语言并支持一键实时切换简体中文 / English，macOS 自动适配 Cmd 快捷键，Chrome 与 Edge 通用。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="sec-soft">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="cmp_kicker">COMPARISON</div>
+          <h2 data-i18n="cmp_title">为什么选择 AutoSOP？</h2>
+          <p data-i18n="cmp_sub">与 Scribe、Tango 等常见云端 SOP 工具的直观对比</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_feat">特性</th>
+                <th class="col-highlight" data-i18n="th_autosop">AutoSOP（开源免费）</th>
+                <th data-i18n="th_cloud">常见云端工具（如 Scribe / Tango）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r1_k">价格与步数限制</td>
+                <td class="col-highlight" data-i18n="r1_a">完全免费、不限步数</td>
+                <td data-i18n="r1_b">高级导出与团队功能通常需付费订阅</td>
+              </tr>
+              <tr>
+                <td data-i18n="r2_k">数据隐私</td>
+                <td class="col-highlight" data-i18n="r2_a">100% 本地保存，零云端上传</td>
+                <td data-i18n="r2_b">默认上传截图与步骤至云端服务器</td>
+              </tr>
+              <tr>
+                <td data-i18n="r3_k">账号注册</td>
+                <td class="col-highlight" data-i18n="r3_a">无需注册、无遥测统计</td>
+                <td data-i18n="r3_b">必须注册并登录账号</td>
+              </tr>
+              <tr>
+                <td data-i18n="r4_k">Word / PDF / MD / HTML 导出</td>
+                <td class="col-highlight" data-i18n="r4_a">全部免费离线导出</td>
+                <td data-i18n="r4_b">Word / 自定义 PDF 多为付费解锁</td>
+              </tr>
+              <tr>
+                <td data-i18n="r5_k">截图前自动打码 + 点选记忆</td>
+                <td class="col-highlight" data-i18n="r5_a">内置免费、按站点记忆</td>
+                <td data-i18n="r5_b">多为付费或仅支持截图后手动涂抹</td>
+              </tr>
+              <tr>
+                <td data-i18n="r6_k">双语界面支持</td>
+                <td class="col-highlight" data-i18n="r6_a">原生简体中文 / English</td>
+                <td data-i18n="r6_b">以英文界面为主</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="install-card">
+          <div>
+            <div class="sec-kicker" data-i18n="ins_kicker">QUICK START</div>
+            <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em;" data-i18n="ins_title">1 分钟安装，即刻开始录制</h2>
+            <ol class="install-list">
+              <li><span class="install-badge">1</span><span data-i18n-html="ins_1">前往 GitHub Releases 下载 <code class="code-inline">AutoSOP-v0.1.0.zip</code> 并解压得到 <code class="code-inline">dist</code> 文件夹。</span></li>
+              <li><span class="install-badge">2</span><span data-i18n-html="ins_2">打开 Chrome 访问 <code class="code-inline">chrome://extensions</code>（Edge 访问 <code class="code-inline">edge://extensions</code>）。</span></li>
+              <li><span class="install-badge">3</span><span data-i18n="ins_3">打开右上角「开发者模式」开关。</span></li>
+              <li><span class="install-badge">4</span><span data-i18n-html="ins_4">点击「加载已解压的扩展程序」，选中解压后的 <code class="code-inline">dist</code> 文件夹即可使用。</span></li>
+            </ol>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a class="btn btn-primary" href="https://github.com/itskoda-lab/autosop/releases/latest" target="_blank" rel="noopener" data-i18n="ins_btn">前往 Releases 下载</a>
+              <a class="btn btn-secondary" href="https://github.com/itskoda-lab/autosop/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="ins_priv">查看隐私政策</a>
+            </div>
+          </div>
+          <div class="install-preview">
+            <img id="popupImg" src="./screenshots/popup-zh.png" alt="AutoSOP Popup Preview" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 AutoSOP · MIT License · Built by <a href="https://github.com/itskoda-lab" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600;">itskoda-lab</a></div>
+      <div class="footer-links">
+        <a href="https://github.com/itskoda-lab/autosop" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/itskoda-lab/autosop/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/itskoda-lab/autosop/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/itskoda-lab/autosop/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="foot_priv">隐私政策</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      zh: {
+        langLabel: 'English',
+        heroGif: './screenshots/demo-zh.gif',
+        popupImg: './screenshots/popup-zh.png',
+        nav_workflow: '3 步上手',
+        nav_features: '功能亮点',
+        nav_compare: '产品对比',
+        nav_install: '安装使用',
+        nav_download: '免费下载',
+        pill_local: '100% 本地运行 · 零云端上传',
+        pill_mit: 'MIT 开源免费',
+        hero_title: '在网页里正常点几下，<br /><span class="accent">自动生成图文操作手册</span>',
+        hero_sub: '告别「截图 → 贴图 → 画框标序号 → 写文字 → 排版」的反复切换。每点一下自动截图标号、敏感信息实时打码，一键导出 Word / PDF / Markdown / 离线 HTML。',
+        cta_download: '下载最新版本 (v0.1.0)',
+        cta_github: '查看 GitHub 源码',
+        edge_note: '🐾 Microsoft Edge 扩展商店：资料已就绪，正在等开发者账号审核通过……微软审核真的好慢啊 (｡•́︿•̀｡)⏳',
+        wf_kicker: 'HOW IT WORKS',
+        wf_title: '把「做操作手册」压缩到 3 步',
+        wf_sub: '不用学复杂软件，你只需要把业务流程正常走一遍',
+        s1_t: '点击开始录制',
+        s1_d: '点开浏览器右上角 AutoSOP 图标，点击「开始录制操作手册」，可随时开关自动打码或切换中英文。',
+        s2_t: '正常操作网页',
+        s2_d: '像平时一样点击按钮、链接、输入表单或切换标签页。每点一下自动截图、标注空心编号环并生成步骤标题。',
+        s3_t: '微调并一键导出',
+        s3_d: '点击悬浮条「完成」，在本地编辑器里快速排序、补图或标注，一键导出为 Word、PDF、Markdown 或离线 HTML。',
+        ft_kicker: 'HIGHLIGHTS',
+        ft_title: '为真实办公与教程编写打磨',
+        ft_sub: '核心体验顺滑高效，隐私保护与双语支持开箱即用',
+        f1_t: '轻量空心环 · 不挡文字',
+        f1_d: '细空心定位环搭配右上角小号数字角标，精准标出点击位置，绝不遮挡按钮本身文字，支持无限步数跨页续录。',
+        f2_t: '4 种格式全免费离线导出',
+        f2_d: 'Word (.docx) 带 A4 宽边距、超链接与单步防跨页；矢量 PDF 清晰保真；Markdown (.zip / 单文件) 与离线 HTML 随时分享。',
+        f3_t: '内置标注器 + 粘贴系统截图',
+        f3_d: '支持涂黑、马赛克、高亮框、箭头、自由裁剪与 Smart Zoom 点击聚焦；按 Ctrl+V / Cmd+V 可随时补贴系统截图并补加选点。',
+        f4_t: '截图前自动打码 + 点选记忆',
+        f4_d: '自动识别并模糊邮箱、手机号、银行卡、API 密钥、内网 IP 与密码框；支持手动「点选打码」按站点记忆，再点即可取消。',
+        f5_t: '100% 本地零上传',
+        f5_d: '所有截图与手册均存在本机浏览器 IndexedDB 中，无需登录账号、无云端服务器、无统计遥测，企业内网也能放心用。',
+        f6_t: '中英文双语 · Win / Mac 通用',
+        f6_d: '自动匹配浏览器语言并支持一键实时切换简体中文 / English，macOS 自动适配 Cmd 快捷键，Chrome 与 Edge 通用。',
+        cmp_kicker: 'COMPARISON',
+        cmp_title: '为什么选择 AutoSOP？',
+        cmp_sub: '与 Scribe、Tango 等常见云端 SOP 工具的直观对比',
+        th_feat: '特性',
+        th_autosop: 'AutoSOP（开源免费）',
+        th_cloud: '常见云端工具（如 Scribe / Tango）',
+        r1_k: '价格与步数限制',
+        r1_a: '完全免费、不限步数',
+        r1_b: '高级导出与团队功能通常需付费订阅',
+        r2_k: '数据隐私',
+        r2_a: '100% 本地保存，零云端上传',
+        r2_b: '默认上传截图与步骤至云端服务器',
+        r3_k: '账号注册',
+        r3_a: '无需注册、无遥测统计',
+        r3_b: '必须注册并登录账号',
+        r4_k: 'Word / PDF / MD / HTML 导出',
+        r4_a: '全部免费离线导出',
+        r4_b: 'Word / 自定义 PDF 多为付费解锁',
+        r5_k: '截图前自动打码 + 点选记忆',
+        r5_a: '内置免费、按站点记忆',
+        r5_b: '多为付费或仅支持截图后手动涂抹',
+        r6_k: '双语界面支持',
+        r6_a: '原生简体中文 / English',
+        r6_b: '以英文界面为主',
+        ins_kicker: 'QUICK START',
+        ins_title: '1 分钟安装，即刻开始录制',
+        ins_1: '前往 GitHub Releases 下载 <code class="code-inline">AutoSOP-v0.1.0.zip</code> 并解压得到 <code class="code-inline">dist</code> 文件夹。',
+        ins_2: '打开 Chrome 访问 <code class="code-inline">chrome://extensions</code>（Edge 访问 <code class="code-inline">edge://extensions</code>）。',
+        ins_3: '打开右上角「开发者模式」开关。',
+        ins_4: '点击「加载已解压的扩展程序」，选中解压后的 <code class="code-inline">dist</code> 文件夹即可使用。',
+        ins_btn: '前往 Releases 下载',
+        ins_priv: '查看隐私政策',
+        foot_priv: '隐私政策'
+      },
+      en: {
+        langLabel: '简体中文',
+        heroGif: './screenshots/demo-en.gif',
+        popupImg: './screenshots/popup-en.png',
+        nav_workflow: 'How It Works',
+        nav_features: 'Highlights',
+        nav_compare: 'Compare',
+        nav_install: 'Install',
+        nav_download: 'Free Download',
+        pill_local: '100% Local · Zero Uploads',
+        pill_mit: 'Free & Open Source (MIT)',
+        hero_title: 'Just Click Through Your Workflow —<br /><span class="accent">AutoSOP Builds the Guide</span>',
+        hero_sub: 'No more jumping between screenshot tools, image editors, and Word/Docs. Every click auto-captures, numbers, redacts sensitive data locally, and exports to Word, PDF, Markdown, or offline HTML.',
+        cta_download: 'Download Latest (v0.1.0)',
+        cta_github: 'View on GitHub',
+        edge_note: '🐾 Microsoft Edge Add-ons: All packed & waiting on developer verification… Microsoft\'s review is sooo slow (｡•́︿•̀｡)⏳',
+        wf_kicker: 'HOW IT WORKS',
+        wf_title: 'Turn Any Workflow Into a Guide in 3 Steps',
+        wf_sub: 'No complex setup — simply walk through the webpage as usual',
+        s1_t: 'Start Recording',
+        s1_d: 'Click the AutoSOP toolbar icon and hit "Start Recording Guide". Toggle auto-redaction or switch language anytime.',
+        s2_t: 'Click Normally',
+        s2_d: 'Interact with buttons, links, forms, and new tabs as usual. Every click auto-captures a clean screenshot with a numbered ring and title.',
+        s3_t: 'Review & Export Offline',
+        s3_d: 'Click "Done" to reorder, annotate, or paste extra screenshots in the local Studio, then export straight to Word, PDF, Markdown, or HTML.',
+        ft_kicker: 'HIGHLIGHTS',
+        ft_title: 'Built for Real Documentation Workflows',
+        ft_sub: 'Effortless guide creation first — with privacy and bilingual UI built right in',
+        f1_t: 'Non-Obstructing Click Ring',
+        f1_d: 'Lightweight hollow target ring + compact corner badge keeps button labels readable, with unlimited cross-page and multi-tab capture.',
+        f2_t: '4 Offline Export Formats, All Free',
+        f2_d: 'Word (.docx) with wide A4 margins, hyperlinks & non-splitting cards; crisp vector PDF; Markdown (.zip / single-file) & self-contained HTML.',
+        f3_t: 'Built-in Annotator & OS Screenshot Paste',
+        f3_d: 'Blackout, pixel mosaic, highlight box, arrow, free crop & Smart Zoom. Press Ctrl+V / Cmd+V anytime to paste OS dialogs and place click markers.',
+        f4_t: 'Live Pre-Capture Redaction & Pick Blur',
+        f4_d: 'Auto-blurs emails, phone numbers, card numbers, API keys, internal IPs, and password fields before capture — plus per-site Pick Blur memory.',
+        f5_t: '100% Local, Zero Uploads',
+        f5_d: 'All screenshots and guides stay inside your browser IndexedDB. No account, no cloud server, no telemetry — safe for internal enterprise tools.',
+        f6_t: 'Bilingual · Windows & macOS Ready',
+        f6_d: 'Auto-detects browser language with one-click English / Simplified Chinese switching. Adapts Ctrl/Cmd shortcuts automatically across Chrome & Edge.',
+        cmp_kicker: 'COMPARISON',
+        cmp_title: 'How AutoSOP Compares',
+        cmp_sub: 'A quick look at AutoSOP vs. cloud-based SOP recorders like Scribe & Tango',
+        th_feat: 'Feature',
+        th_autosop: 'AutoSOP (Open Source)',
+        th_cloud: 'Cloud Tools (e.g., Scribe / Tango)',
+        r1_k: 'Pricing & Step Limits',
+        r1_a: '100% Free, unlimited steps',
+        r1_b: 'Paid subscriptions for Pro exports & features',
+        r2_k: 'Data Privacy',
+        r2_a: '100% Local, zero cloud uploads',
+        r2_b: 'Screenshots & steps uploaded to cloud servers',
+        r3_k: 'Account Required',
+        r3_a: 'No account, no telemetry',
+        r3_b: 'Sign-up & login required',
+        r4_k: 'Word / PDF / MD / HTML Export',
+        r4_a: 'All free & offline',
+        r4_b: '.docx & custom PDF often paywalled',
+        r5_k: 'Pre-Capture Auto-Redaction',
+        r5_a: 'Built-in free + per-site Pick Blur',
+        r5_b: 'Often Pro-only or manual post-blur',
+        r6_k: 'Bilingual UI',
+        r6_a: 'Native English & Simplified Chinese',
+        r6_b: 'Mostly English-only',
+        ins_kicker: 'QUICK START',
+        ins_title: 'Install in Under 1 Minute',
+        ins_1: 'Download <code class="code-inline">AutoSOP-v0.1.0.zip</code> from GitHub Releases and extract the <code class="code-inline">dist</code> folder.',
+        ins_2: 'Open <code class="code-inline">chrome://extensions</code> (or <code class="code-inline">edge://extensions</code>).',
+        ins_3: 'Enable Developer mode in the top-right corner.',
+        ins_4: 'Click "Load unpacked" and select the extracted <code class="code-inline">dist</code> folder.',
+        ins_btn: 'Download from Releases',
+        ins_priv: 'Privacy Policy',
+        foot_priv: 'Privacy Policy'
+      }
+    };
+
+    let currentLang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const t = DICT[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('langLabel').textContent = t.langLabel;
+      document.getElementById('heroGif').src = t.heroGif;
+      document.getElementById('popupImg').src = t.popupImg;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key]) el.innerHTML = t[key];
+      });
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLang(currentLang === 'zh' ? 'en' : 'zh');
+    });
+
+    applyLang(currentLang);
+  </script>
+</body>
+</html>
