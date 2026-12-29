@@ -12,7 +12,8 @@
   </p>
 
   <p>
-    <img alt="Chrome & Edge" src="https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-4f46e5" />
+    <a href="https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Available-4285F4?logo=googlechrome&logoColor=white" /></a>
+    <a href="https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml"><img alt="Microsoft Edge Add-ons" src="https://img.shields.io/badge/Edge%20Add--ons-Available-0078D7?logo=microsoftedge&logoColor=white" /></a>
     <img alt="Offline First" src="https://img.shields.io/badge/Data-100%25%20Local-10b981" />
     <img alt="i18n" src="https://img.shields.io/badge/i18n-English%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0ea5e9" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-slate" />
@@ -95,16 +96,24 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
 
 ---
 
-## What's Next
-
-> 🐾 **Microsoft Edge Add-ons**: The package and store listing are all packed and ready — just waiting on Microsoft's developer account review right now… Microsoft's review is *sooo* slow, still peeking at the dashboard every day (｡•́︿•̀｡)⏳ One-click store install link coming the moment it's approved!
-
 ## Installation
+
+### Option 1: One-Click Store Install (Recommended)
+
+AutoSOP is now live on both the **Chrome Web Store** and **Microsoft Edge Add-ons** — free with automatic updates:
+
+- **[Install from Chrome Web Store →](https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep)**
+- **[Install from Microsoft Edge Add-ons →](https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml)**
+
+<details>
+<summary><b>Option 2: Offline ZIP (Manual Load)</b></summary>
 
 1. Download **`AutoSOP-v0.1.0.zip`** from **[Releases](https://github.com/itskoda-lab/autosop/releases/latest)** and extract the `dist` folder.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted `dist` folder.
+
+</details>
 
 > Works identically on **Windows** and **macOS** Chrome/Edge (shortcut hints auto-adapt between `Ctrl` and `Cmd`).
 

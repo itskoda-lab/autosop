@@ -492,7 +492,7 @@
           </svg>
           <span id="langLabel">English</span>
         </button>
-        <a class="btn btn-primary" href="https://github.com/itskoda-lab/autosop/releases/latest" target="_blank" rel="noopener" data-i18n="nav_download">免费下载</a>
+        <a class="btn btn-primary" href="#install" data-i18n="nav_download">免费安装</a>
       </div>
     </div>
   </header>
@@ -509,11 +509,12 @@
         <p class="hero-sub" data-i18n="hero_sub">告别「截图 → 贴图 → 画框标序号 → 写文字 → 排版」的反复切换。每点一下自动截图标号、敏感信息实时打码，一键导出 Word / PDF / Markdown / 离线 HTML。</p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://github.com/itskoda-lab/autosop/releases/latest" target="_blank" rel="noopener" data-i18n="cta_download">下载最新版本 (v0.1.0)</a>
-          <a class="btn btn-secondary btn-lg" href="https://github.com/itskoda-lab/autosop" target="_blank" rel="noopener" data-i18n="cta_github">查看 GitHub 源码</a>
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep" target="_blank" rel="noopener" data-i18n="cta_chrome">Chrome 商店安装</a>
+          <a class="btn btn-secondary btn-lg" href="https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml" target="_blank" rel="noopener" data-i18n="cta_edge">Edge 商店安装</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/itskoda-lab/autosop" target="_blank" rel="noopener" data-i18n="cta_github">GitHub 源码</a>
         </div>
 
-        <div class="edge-note" data-i18n="edge_note">🐾 Microsoft Edge 扩展商店：资料已就绪，正在等开发者账号审核通过……微软审核真的好慢啊 (｡•́︿•̀｡)⏳</div>
+        <div class="edge-note" style="background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald);" data-i18n="edge_note">🎉 已正式上架 Chrome Web Store 与 Microsoft Edge Add-ons，支持一键免费安装！</div>
 
         <div class="demo-wrap">
           <img id="heroGif" src="./screenshots/demo-zh.gif" alt="AutoSOP Demo" />
@@ -660,16 +661,15 @@
         <div class="install-card">
           <div>
             <div class="sec-kicker" data-i18n="ins_kicker">QUICK START</div>
-            <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em;" data-i18n="ins_title">1 分钟安装，即刻开始录制</h2>
-            <ol class="install-list">
-              <li><span class="install-badge">1</span><span data-i18n-html="ins_1">前往 GitHub Releases 下载 <code class="code-inline">AutoSOP-v0.1.0.zip</code> 并解压得到 <code class="code-inline">dist</code> 文件夹。</span></li>
-              <li><span class="install-badge">2</span><span data-i18n-html="ins_2">打开 Chrome 访问 <code class="code-inline">chrome://extensions</code>（Edge 访问 <code class="code-inline">edge://extensions</code>）。</span></li>
-              <li><span class="install-badge">3</span><span data-i18n="ins_3">打开右上角「开发者模式」开关。</span></li>
-              <li><span class="install-badge">4</span><span data-i18n-html="ins_4">点击「加载已解压的扩展程序」，选中解压后的 <code class="code-inline">dist</code> 文件夹即可使用。</span></li>
-            </ol>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-              <a class="btn btn-primary" href="https://github.com/itskoda-lab/autosop/releases/latest" target="_blank" rel="noopener" data-i18n="ins_btn">前往 Releases 下载</a>
-              <a class="btn btn-secondary" href="https://github.com/itskoda-lab/autosop/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="ins_priv">查看隐私政策</a>
+            <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em;" data-i18n="ins_title">应用商店一键安装，即刻开始录制</h2>
+            <p style="margin: 12px 0 22px; color: var(--muted); font-size: 15px;" data-i18n="ins_desc">现已正式上架 Chrome 与 Edge 官方扩展商店，免费无广告、自动获取后续更新；也支持从 GitHub Releases 下载离线包手动加载。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px;">
+              <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep" target="_blank" rel="noopener" data-i18n="cta_chrome">Chrome 商店安装</a>
+              <a class="btn btn-secondary btn-lg" href="https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml" target="_blank" rel="noopener" data-i18n="cta_edge">Edge 商店安装</a>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; font-weight: 500; color: var(--muted);">
+              <a href="https://github.com/itskoda-lab/autosop/releases/latest" target="_blank" rel="noopener" style="color: var(--primary);" data-i18n="ins_btn">下载离线 ZIP 包 (v0.1.0) →</a>
+              <a href="https://github.com/itskoda-lab/autosop/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color: var(--muted);" data-i18n="ins_priv">查看隐私政策</a>
             </div>
           </div>
           <div class="install-preview">
@@ -702,14 +702,15 @@
         nav_features: '功能亮点',
         nav_compare: '产品对比',
         nav_install: '安装使用',
-        nav_download: '免费下载',
+        nav_download: '免费安装',
         pill_local: '100% 本地运行 · 零云端上传',
         pill_mit: 'MIT 开源免费',
         hero_title: '在网页里正常点几下，<br /><span class="accent">自动生成图文操作手册</span>',
         hero_sub: '告别「截图 → 贴图 → 画框标序号 → 写文字 → 排版」的反复切换。每点一下自动截图标号、敏感信息实时打码，一键导出 Word / PDF / Markdown / 离线 HTML。',
-        cta_download: '下载最新版本 (v0.1.0)',
-        cta_github: '查看 GitHub 源码',
-        edge_note: '🐾 Microsoft Edge 扩展商店：资料已就绪，正在等开发者账号审核通过……微软审核真的好慢啊 (｡•́︿•̀｡)⏳',
+        cta_chrome: 'Chrome 商店安装',
+        cta_edge: 'Edge 商店安装',
+        cta_github: 'GitHub 源码',
+        edge_note: '🎉 已正式上架 Chrome Web Store 与 Microsoft Edge Add-ons，支持一键免费安装！',
         wf_kicker: 'HOW IT WORKS',
         wf_title: '把「做操作手册」压缩到 3 步',
         wf_sub: '不用学复杂软件，你只需要把业务流程正常走一遍',
@@ -759,12 +760,9 @@
         r6_a: '原生简体中文 / English',
         r6_b: '以英文界面为主',
         ins_kicker: 'QUICK START',
-        ins_title: '1 分钟安装，即刻开始录制',
-        ins_1: '前往 GitHub Releases 下载 <code class="code-inline">AutoSOP-v0.1.0.zip</code> 并解压得到 <code class="code-inline">dist</code> 文件夹。',
-        ins_2: '打开 Chrome 访问 <code class="code-inline">chrome://extensions</code>（Edge 访问 <code class="code-inline">edge://extensions</code>）。',
-        ins_3: '打开右上角「开发者模式」开关。',
-        ins_4: '点击「加载已解压的扩展程序」，选中解压后的 <code class="code-inline">dist</code> 文件夹即可使用。',
-        ins_btn: '前往 Releases 下载',
+        ins_title: '应用商店一键安装，即刻开始录制',
+        ins_desc: '现已正式上架 Chrome 与 Edge 官方扩展商店，免费无广告、自动获取后续更新；也支持从 GitHub Releases 下载离线包手动加载。',
+        ins_btn: '下载离线 ZIP 包 (v0.1.0) →',
         ins_priv: '查看隐私政策',
         foot_priv: '隐私政策'
       },
@@ -776,14 +774,15 @@
         nav_features: 'Highlights',
         nav_compare: 'Compare',
         nav_install: 'Install',
-        nav_download: 'Free Download',
+        nav_download: 'Free Install',
         pill_local: '100% Local · Zero Uploads',
         pill_mit: 'Free & Open Source (MIT)',
         hero_title: 'Just Click Through Your Workflow —<br /><span class="accent">AutoSOP Builds the Guide</span>',
         hero_sub: 'No more jumping between screenshot tools, image editors, and Word/Docs. Every click auto-captures, numbers, redacts sensitive data locally, and exports to Word, PDF, Markdown, or offline HTML.',
-        cta_download: 'Download Latest (v0.1.0)',
-        cta_github: 'View on GitHub',
-        edge_note: '🐾 Microsoft Edge Add-ons: All packed & waiting on developer verification… Microsoft\'s review is sooo slow (｡•́︿•̀｡)⏳',
+        cta_chrome: 'Add to Chrome',
+        cta_edge: 'Add to Edge',
+        cta_github: 'GitHub',
+        edge_note: '🎉 Now live on Chrome Web Store & Microsoft Edge Add-ons — free one-click install!',
         wf_kicker: 'HOW IT WORKS',
         wf_title: 'Turn Any Workflow Into a Guide in 3 Steps',
         wf_sub: 'No complex setup — simply walk through the webpage as usual',
@@ -833,12 +832,9 @@
         r6_a: 'Native English & Simplified Chinese',
         r6_b: 'Mostly English-only',
         ins_kicker: 'QUICK START',
-        ins_title: 'Install in Under 1 Minute',
-        ins_1: 'Download <code class="code-inline">AutoSOP-v0.1.0.zip</code> from GitHub Releases and extract the <code class="code-inline">dist</code> folder.',
-        ins_2: 'Open <code class="code-inline">chrome://extensions</code> (or <code class="code-inline">edge://extensions</code>).',
-        ins_3: 'Enable Developer mode in the top-right corner.',
-        ins_4: 'Click "Load unpacked" and select the extracted <code class="code-inline">dist</code> folder.',
-        ins_btn: 'Download from Releases',
+        ins_title: 'One-Click Install From the Store',
+        ins_desc: 'Now officially live on the Chrome Web Store and Microsoft Edge Add-ons — completely free with automatic updates. Manual offline ZIP is also available on GitHub Releases.',
+        ins_btn: 'Download Offline ZIP (v0.1.0) →',
         ins_priv: 'Privacy Policy',
         foot_priv: 'Privacy Policy'
       }

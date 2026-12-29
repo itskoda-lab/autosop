@@ -12,7 +12,8 @@
   </p>
 
   <p>
-    <img alt="Chrome & Edge" src="https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-4f46e5" />
+    <a href="https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Available-4285F4?logo=googlechrome&logoColor=white" /></a>
+    <a href="https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml"><img alt="Microsoft Edge Add-ons" src="https://img.shields.io/badge/Edge%20Add--ons-Available-0078D7?logo=microsoftedge&logoColor=white" /></a>
     <img alt="Offline First" src="https://img.shields.io/badge/Data-100%25%20Local-10b981" />
     <img alt="i18n" src="https://img.shields.io/badge/i18n-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20English-0ea5e9" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-slate" />
@@ -95,16 +96,24 @@
 
 ---
 
-## 下一步更新
-
-> 🐾 **Microsoft Edge 扩展商店**：安装包和商店资料都已经乖乖准备好啦，目前正卡在开发者账号审核中……微软审核真的好慢啊，每天都在后台探头刷新等通过 (｡•́︿•̀｡)⏳ 审核一过就立刻上架并更新一键安装链接！
-
 ## 安装使用
+
+### 方式一：应用商店一键安装（推荐）
+
+AutoSOP 已正式上架 **Chrome Web Store** 与 **Microsoft Edge Add-ons**，免费即装即用、自动更新：
+
+- **[前往 Chrome Web Store 一键安装 →](https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep)**
+- **[前往 Microsoft Edge Add-ons 一键安装 →](https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml)**
+
+<details>
+<summary><b>方式二：离线 ZIP 手动安装</b>（适合无法访问商店的环境）</summary>
 
 1. 前往本仓库 **[Releases](https://github.com/itskoda-lab/autosop/releases/latest)** 下载 **`AutoSOP-v0.1.0.zip`** 并解压得到 `dist` 文件夹。
 2. 打开 Chrome 访问 `chrome://extensions`（Edge 访问 `edge://extensions`）。
 3. 开启右上角 **「开发者模式」**。
 4. 点击 **「加载已解压的扩展程序」**，选择解压后的 `dist` 文件夹即可使用。
+
+</details>
 
 > **Windows / macOS 通用**（macOS 下快捷键提示自动适配为 `Cmd+V` / `Cmd+Z`）。如需录制双击打开的本地 `file://` 网页，请在扩展详情页开启 **「允许访问文件网址」**。
 
