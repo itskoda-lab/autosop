@@ -286,6 +286,47 @@
     }
     .step-card h3 { font-size: 18px; font-weight: 700; }
     .step-card p { font-size: 14.5px; color: var(--muted); }
+    .step-thumb {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .step-thumb-inner {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-thumb-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .step-thumb-inner.contain img {
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    /* Showcase */
+    .showcase-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      background: #ffffff;
+    }
+    .showcase-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
 
     /* Features Grid */
     .feat-grid {
@@ -516,7 +557,7 @@
         <div class="edge-note" style="background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald);" data-i18n="edge_note">🎉 已正式上架 Chrome Web Store 与 Microsoft Edge Add-ons，支持一键免费安装！</div>
 
         <div class="demo-wrap">
-          <img id="heroGif" src="./screenshots/demo-zh.gif" alt="AutoSOP Demo" />
+          <img id="heroGif" src="./screenshots/demo-zh.gif?v=0.1.1" alt="AutoSOP Demo" />
         </div>
       </div>
     </section>
@@ -533,16 +574,31 @@
             <div class="step-num">01</div>
             <h3 data-i18n="s1_t">点击开始录制</h3>
             <p data-i18n="s1_d">点开浏览器右上角 AutoSOP 图标，点击「开始录制操作手册」，可随时开关自动打码或切换中英文。</p>
+            <div class="step-thumb">
+              <div class="step-thumb-inner contain">
+                <img id="stepImg1" src="./screenshots/popup-zh.png?v=0.1.1" alt="Step 1" />
+              </div>
+            </div>
           </div>
           <div class="step-card">
             <div class="step-num">02</div>
             <h3 data-i18n="s2_t">正常操作网页</h3>
             <p data-i18n="s2_d">像平时一样点击按钮、链接、输入表单或切换标签页。每点一下自动截图、标注空心编号环并生成步骤标题。</p>
+            <div class="step-thumb">
+              <div class="step-thumb-inner">
+                <img id="stepImg2" src="./screenshots/demo-redaction.png?v=0.1.1" alt="Step 2" />
+              </div>
+            </div>
           </div>
           <div class="step-card">
             <div class="step-num">03</div>
             <h3 data-i18n="s3_t">微调并一键导出</h3>
             <p data-i18n="s3_d">点击悬浮条「完成」，在本地编辑器里快速排序、补图或标注，一键导出为 Word、PDF、Markdown 或离线 HTML。</p>
+            <div class="step-thumb">
+              <div class="step-thumb-inner">
+                <img id="stepImg3" src="./screenshots/studio-zh.png?v=0.1.1" alt="Step 3" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -602,7 +658,20 @@
       </div>
     </section>
 
-    <section id="install" class="sec-soft">
+    <section id="showcase" class="sec-soft">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="sc_kicker">STUDIO PREVIEW</div>
+          <h2 data-i18n="sc_title">本地编辑器实拍预览</h2>
+          <p data-i18n="sc_sub">拖拽排序、二次标注、贴图补点、一键离线导出，全程在本机浏览器内完成</p>
+        </div>
+        <div class="showcase-wrap">
+          <img id="studioShowcaseImg" src="./screenshots/studio-zh.png?v=0.1.1" alt="AutoSOP Studio Preview" />
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
       <div class="container">
         <div class="install-card">
           <div>
@@ -642,8 +711,15 @@
     const DICT = {
       zh: {
         langLabel: 'English',
-        heroGif: './screenshots/demo-zh.gif',
-        popupImg: './screenshots/popup-zh.png',
+        heroGif: './screenshots/demo-zh.gif?v=0.1.1',
+        popupImg: './screenshots/popup-zh.png?v=0.1.1',
+        stepImg1: './screenshots/popup-zh.png?v=0.1.1',
+        stepImg2: './screenshots/demo-redaction.png?v=0.1.1',
+        stepImg3: './screenshots/studio-zh.png?v=0.1.1',
+        studioShowcaseImg: './screenshots/studio-zh.png?v=0.1.1',
+        sc_kicker: 'STUDIO PREVIEW',
+        sc_title: '本地编辑器实拍预览',
+        sc_sub: '拖拽排序、二次标注、贴图补点、一键离线导出，全程在本机浏览器内完成',
         nav_workflow: '3 步上手',
         nav_features: '功能亮点',
         nav_compare: '产品对比',
@@ -714,8 +790,15 @@
       },
       en: {
         langLabel: '简体中文',
-        heroGif: './screenshots/demo-en.gif',
-        popupImg: './screenshots/popup-en.png',
+        heroGif: './screenshots/demo-en.gif?v=0.1.1',
+        popupImg: './screenshots/popup-en.png?v=0.1.1',
+        stepImg1: './screenshots/popup-en.png?v=0.1.1',
+        stepImg2: './screenshots/demo-step-en.png?v=0.1.1',
+        stepImg3: './screenshots/studio-en.png?v=0.1.1',
+        studioShowcaseImg: './screenshots/studio-en.png?v=0.1.1',
+        sc_kicker: 'STUDIO PREVIEW',
+        sc_title: 'Inside AutoSOP Studio',
+        sc_sub: 'Drag to reorder, annotate screenshots, paste OS dialogs, and export offline — all inside your browser',
         nav_workflow: 'How It Works',
         nav_features: 'Highlights',
         nav_compare: 'Compare',
@@ -795,6 +878,10 @@
       document.getElementById('langLabel').textContent = t.langLabel;
       document.getElementById('heroGif').src = t.heroGif;
       document.getElementById('popupImg').src = t.popupImg;
+      document.getElementById('stepImg1').src = t.stepImg1;
+      document.getElementById('stepImg2').src = t.stepImg2;
+      document.getElementById('stepImg3').src = t.stepImg3;
+      document.getElementById('studioShowcaseImg').src = t.studioShowcaseImg;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (t[key]) el.textContent = t[key];
