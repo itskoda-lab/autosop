@@ -45,13 +45,13 @@ Click the AutoSOP icon in your toolbar and hit **Start Recording Guide** (toggle
 
 Navigate the page as usual—no manual screenshots needed. Works across page loads and new tabs; pause, pick blur, or snap manually anytime from the floating bar.
 
-![Step 2: Walk through the page and auto-capture steps](./docs/screenshots/demo-redaction.png)
+![Step 2: Walk through the page and auto-capture steps](./docs/screenshots/demo-step-en.png)
 
 ### Step 3: Finish & export
 
 Click **Done** → tweak titles, notes, or annotations in the local Studio → export straight to **Word (`.docx`), PDF, Markdown, or offline HTML**.
 
-![Step 3: Review and export in AutoSOP Studio](./docs/screenshots/studio-zh.png)
+![Step 3: Review and export in AutoSOP Studio](./docs/screenshots/studio-en.png)
 
 ---
 
@@ -80,19 +80,6 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
   <img src="./docs/screenshots/popup-zh.png" width="340" alt="Simplified Chinese UI Preview" /><br />
   <sub>简体中文 UI preview</sub>
 </p>
-
----
-
-## How AutoSOP Compares
-
-| Feature | **AutoSOP (Open Source)** | Typical Cloud SOP Tools |
-| :--- | :---: | :---: |
-| **Pricing & Step Limits** | **Free & open source, no paid step cap** | Paid subscriptions for Pro exports & features |
-| **Data Privacy** | **Local storage, no cloud uploads** | Screenshots & steps uploaded to cloud servers |
-| **Account Required** | **No account, no telemetry** | Sign-up & login required |
-| **Word / PDF / MD / HTML Export** | **All free & offline** | `.docx` & branded PDF often paywalled |
-| **Pre-Capture Auto-Redaction** | **Built-in free + per-site Pick Blur** | Often Pro-only or manual post-blur |
-| **Bilingual UI** | **Native English & Simplified Chinese** | Mostly English-only |
 
 ---
 
