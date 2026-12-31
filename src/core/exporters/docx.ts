@@ -25,7 +25,7 @@ import {
   type SessionRecord,
   type StepRecord,
 } from '../../types';
-import { t } from '../i18n';
+import { localizeAutoStepTitle, t } from '../i18n';
 import { renderStepImage } from '../capture/imageUtils';
 
 const DOCX_FONT_NAME = 'Noto Sans SC';
@@ -275,7 +275,7 @@ export async function exportWordDocx(
             font: DOCX_FONT,
           }),
           new TextRun({
-            text: step.title,
+            text: localizeAutoStepTitle(step.title, locale),
             bold: true,
             size: 26, // 13pt
             color: '0F172A',

@@ -2,9 +2,9 @@
 
 **最后更新 / Last Updated:** 2026-12-26
 
-AutoSOP（自动 SOP 成册 / Auto SOP Builder）是一款 **100% 本地运行** 的浏览器扩展。我们不运营任何后端服务器，也不收集、传输、出售或共享您的任何数据。
+AutoSOP（自动 SOP 成册 / Auto SOP Builder）是一款 **本地运行** 的浏览器扩展。我们不运营任何后端服务器，也不收集、传输、出售或共享您的任何数据。
 
-AutoSOP is a **100% local-first** browser extension. We do not operate any backend server and do not collect, transmit, sell, or share any of your data.
+AutoSOP is a **local-first** browser extension. We do not operate any backend server and do not collect, transmit, sell, or share any of your data.
 
 ---
 
@@ -34,7 +34,7 @@ AutoSOP is a **100% local-first** browser extension. We do not operate any backe
 ## English
 
 ### 1. Data Collection & Transmission
-- **Zero Cloud Uploads**: AutoSOP never sends your webpages, screenshots, step titles, URLs, site blur rules, or personal information to any remote or third-party server.
+- **No Cloud Uploads**: AutoSOP does not send your webpages, screenshots, step titles, URLs, site blur rules, or personal information to any remote or third-party server.
 - **No Accounts or Telemetry**: No sign-up is required, and no analytics, tracking, or advertising SDKs are included.
 
 ### 2. Locally Stored Data

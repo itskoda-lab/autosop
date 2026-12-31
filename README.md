@@ -14,7 +14,7 @@
   <p>
     <a href="https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Available-4285F4?logo=googlechrome&logoColor=white" /></a>
     <a href="https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml"><img alt="Microsoft Edge Add-ons" src="https://img.shields.io/badge/Edge%20Add--ons-Available-0078D7?logo=microsoftedge&logoColor=white" /></a>
-    <img alt="Offline First" src="https://img.shields.io/badge/Data-100%25%20Local-10b981" />
+    <img alt="Offline First" src="https://img.shields.io/badge/Data-Local%20Only-10b981" />
     <img alt="i18n" src="https://img.shields.io/badge/i18n-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20English-0ea5e9" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-slate" />
   </p>
@@ -58,8 +58,8 @@
 ## 功能亮点
 
 ### 核心体验：把「做手册」压缩到几秒钟
-- **点击即成步**：自动截取当前画面，识别按钮/链接/输入框语义并生成中文或英文步骤标题（不限步骤数量）。
-- **自动编号与轻量标记**：用不遮挡按钮文字的空心定位环 + 右上角小号数字角标标记点击位置，一眼看清该点哪里。
+- **点击即成步**：自动截取当前画面，识别按钮/链接/输入框语义并生成中文或英文步骤标题（无步数付费限制）。
+- **自动编号与轻量标记**：用尽量不遮挡按钮文字的空心定位环 + 右上角小号数字角标标记点击位置，清晰标注操作点。
 - **站内编辑与排版**：
   - 拖拽或上下移调整步骤顺序，随时修改标题和补充说明；
   - 全局一键开关 **「显示网址」** 与 **「显示打码提示」**；
@@ -72,8 +72,8 @@
 - **内置常用标注工具**：无需再开画图软件，编辑器内直接提供涂黑、马赛克、高亮框、箭头、自由裁剪与 **Smart Zoom（1.5x / 2x 点击聚焦）**，非破坏性编辑可随时撤销。
 
 ### 锦上添花：隐私保护与双语支持
-- **截图前自动打码**：录制时自动识别并模糊邮箱、手机号、身份证号、银行卡号、API 密钥/Token、内网 IP 与密码框（不破坏原网页结构）；也支持**「点选打码」**指哪打哪（再点一次即可取消）并按站点记忆。
-- **100% 本地零上传**：所有截图与手册仅保存在本机浏览器中，不用注册账号、无云端上传、无统计遥测。
+- **截图前自动打码**：录制时自动识别并模糊常见邮箱、手机号、身份证号、银行卡号、API 密钥/Token、内网 IP 与密码框（不改动原网页结构，导出前建议人工复核）；也支持**「点选打码」**指哪打哪（再点一次即可取消）并按站点记忆。
+- **本地运行、不上传云端**：所有截图与手册仅保存在本机浏览器中，不用注册账号、无云端上传、无统计遥测。
 - **中英文双语界面**：自动跟随浏览器语言，弹窗、编辑器、悬浮条与导出文档均支持一键切换 **简体中文 / English**。
 
 <p align="center">
@@ -85,10 +85,10 @@
 
 ## 与常见同类工具对比
 
-| 特性 | **AutoSOP（开源免费）** | 常见云端工具（如 Scribe / Tango） |
+| 特性 | **AutoSOP（开源免费）** | 部分常见云端 SOP 工具 |
 | :--- | :---: | :---: |
-| **价格与步数限制** | **完全免费、不限步数** | 高级导出与团队功能通常需付费订阅 |
-| **数据隐私** | **100% 本地保存，零云端上传** | 默认上传截图与步骤至云端服务器 |
+| **价格与步数限制** | **当前版本免费、无步数付费限制** | 高级导出与团队功能通常需付费订阅 |
+| **数据隐私** | **本地保存，不上传云端** | 默认上传截图与步骤至云端服务器 |
 | **账号注册** | **无需注册、即装即用** | 必须注册并登录账号 |
 | **导出 Word / PDF / MD / HTML** | **全部免费离线导出** | Word / 自定义 PDF 多为付费功能 |
 | **截图前自动打码 + 点选打码** | **内置免费、按站点记忆** | 多为付费或仅支持截图后手动涂抹 |

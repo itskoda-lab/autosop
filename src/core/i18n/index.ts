@@ -8,7 +8,7 @@ export const SUPPORTED_LOCALES: Array<{ code: Locale; label: string }> = [
 const ZH_CN = {
   // 品牌与通用
   'brand.subtitle': '自动 SOP 成册',
-  'brand.localBadge': '纯本地 · 零上传',
+  'brand.localBadge': '本地运行 · 不上传',
   'brand.editorTitle': 'AutoSOP 编辑器',
   'brand.editorSubtitle': '自动 SOP 成册 · 纯本地存储',
   'brand.popupDocTitle': 'AutoSOP - 自动 SOP 成册',
@@ -72,7 +72,7 @@ const ZH_CN = {
   'toolbar.pickBlur': '点选打码',
   'toolbar.pickBlurWithCount': '点选打码({count})',
   'toolbar.exitPick': '退出点选',
-  'toolbar.pickBlurTitle': '点选页面元素并按域名永久记忆打码',
+  'toolbar.pickBlurTitle': '点选页面元素并按域名记住打码规则',
   'toolbar.manualSnap': '手动截图',
   'toolbar.pause': '暂停',
   'toolbar.resume': '继续',
@@ -112,7 +112,7 @@ const ZH_CN = {
   'popup.masksOff': '打码已关闭',
   'popup.stopAndEdit': '完成并打开编辑器',
   'popup.autoRedactTitle': '截图前自动打码',
-  'popup.autoRedactDesc': '实时模糊敏感信息，不改动原网页结构',
+  'popup.autoRedactDesc': '实时模糊常见敏感信息，导出前建议人工复核',
   'popup.maskStyle': '遮罩样式',
   'popup.styleBlur': '高斯模糊',
   'popup.styleSolid': '纯色遮挡',
@@ -198,15 +198,15 @@ const ZH_CN = {
 
   // 导出文档正文
   'doc.pageTitleSuffix': 'AutoSOP 操作手册',
-  'doc.summaryMd': '共 {count} 步 · 更新于 {time} · 由 AutoSOP 100% 本地生成',
+  'doc.summaryMd': '共 {count} 步 · 更新于 {time} · 由 AutoSOP 本地生成',
   'doc.summarySteps': '共 {count} 个步骤',
   'doc.summaryUpdated': '更新时间：{time}',
   'doc.startUrlLabel': '起始页面：',
   'doc.pageUrlLabel': '页面：',
   'doc.stepBadge': '步骤 {num}',
   'doc.redactedCount': '已自动打码 {count} 处',
-  'doc.footer': '由 AutoSOP 100% 本地离线生成 · 零云端上传',
-  'doc.docxFooterPrefix': 'AutoSOP 100% 本地离线生成  ·  第 ',
+  'doc.footer': '由 AutoSOP 本地离线生成 · 不上传云端',
+  'doc.docxFooterPrefix': 'AutoSOP 本地离线生成  ·  第 ',
   'doc.docxFooterMid': ' 页 / 共 ',
   'doc.docxFooterSuffix': ' 页',
 
@@ -257,7 +257,7 @@ export type MessageKey = keyof typeof ZH_CN;
 const EN: Record<MessageKey, string> = {
   // Brand & common
   'brand.subtitle': 'Auto SOP Builder',
-  'brand.localBadge': 'Local · Zero Upload',
+  'brand.localBadge': 'Local · No Upload',
   'brand.editorTitle': 'AutoSOP Studio',
   'brand.editorSubtitle': 'Auto SOP · Local Only',
   'brand.popupDocTitle': 'AutoSOP - Auto SOP Builder',
@@ -362,7 +362,7 @@ const EN: Record<MessageKey, string> = {
   'popup.masksOff': 'Masks Off',
   'popup.stopAndEdit': 'Finish & Open Studio',
   'popup.autoRedactTitle': 'Auto-redact before capture',
-  'popup.autoRedactDesc': 'Blurs sensitive data live without altering DOM',
+  'popup.autoRedactDesc': 'Blurs common sensitive data live; please review before sharing',
   'popup.maskStyle': 'Mask Style',
   'popup.styleBlur': 'Blur',
   'popup.styleSolid': 'Solid',
@@ -450,15 +450,15 @@ const EN: Record<MessageKey, string> = {
 
   // Exported document content
   'doc.pageTitleSuffix': 'AutoSOP Guide',
-  'doc.summaryMd': '{count} {{count|step|steps}} · Updated {time} · Generated 100% locally by AutoSOP',
+  'doc.summaryMd': '{count} {{count|step|steps}} · Updated {time} · Generated locally by AutoSOP',
   'doc.summarySteps': '{count} {{count|step|steps}}',
   'doc.summaryUpdated': 'Updated: {time}',
   'doc.startUrlLabel': 'Start URL: ',
   'doc.pageUrlLabel': 'Page: ',
   'doc.stepBadge': 'Step {num}',
   'doc.redactedCount': '{count} auto-redacted',
-  'doc.footer': 'Generated 100% locally by AutoSOP · Zero cloud upload',
-  'doc.docxFooterPrefix': 'Generated 100% locally by AutoSOP  ·  Page ',
+  'doc.footer': 'Generated locally by AutoSOP · No cloud upload',
+  'doc.docxFooterPrefix': 'Generated locally by AutoSOP  ·  Page ',
   'doc.docxFooterMid': ' of ',
   'doc.docxFooterSuffix': '',
 
@@ -549,4 +549,73 @@ export function t(
 export function getCategoryLabel(locale: Locale, category: RedactionCategory): string {
   const key = `cat.${category}` as MessageKey;
   return t(locale, key);
+}
+
+const AUTO_STEP_PARAM_KEYS: MessageKey[] = [
+  'step.clickButton',
+  'step.clickLink',
+  'step.inputField',
+  'step.passwordField',
+  'step.textarea',
+  'step.checkbox',
+  'step.select',
+  'step.tab',
+  'step.menuItem',
+  'step.clickTarget',
+];
+
+const AUTO_STEP_EXACT_KEYS: MessageKey[] = [
+  'step.clickPage',
+  'step.clickButtonGeneric',
+  'step.clickLinkGeneric',
+  'step.inputFieldGeneric',
+  'step.passwordFieldGeneric',
+  'step.textareaGeneric',
+  'step.checkboxGeneric',
+  'step.selectGeneric',
+  'step.tabGeneric',
+  'step.menuItemGeneric',
+  'step.clickArea',
+  'step.manualCapture',
+];
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * 如果步骤标题匹配任一语言的自动生成模板，则按目标语言实时转换；
+ * 用户手工修改过的自定义标题原样保留。
+ */
+export function localizeAutoStepTitle(title: string, targetLocale: Locale): string {
+  if (!title) return title;
+  const sourceLocale: Locale = targetLocale === 'en' ? 'zh-CN' : 'en';
+
+  for (const key of AUTO_STEP_EXACT_KEYS) {
+    if (title === MESSAGES[sourceLocale][key]) {
+      return MESSAGES[targetLocale][key];
+    }
+  }
+
+  for (const key of AUTO_STEP_PARAM_KEYS) {
+    const srcTemplate = MESSAGES[sourceLocale][key];
+    const [prefix, suffix] = srcTemplate.split('{label}');
+    if (prefix === undefined || suffix === undefined) continue;
+    const regex = new RegExp(`^${escapeRegExp(prefix)}(.+)${escapeRegExp(suffix)}$`);
+    const match = title.match(regex);
+    if (match && match[1]) {
+      return t(targetLocale, key, { label: match[1] });
+    }
+  }
+
+  const numSrcTemplate = MESSAGES[sourceLocale]['step.defaultStepTitle'];
+  const [nPre, nSuf] = numSrcTemplate.split('{num}');
+  if (nPre !== undefined && nSuf !== undefined) {
+    const numMatch = title.match(new RegExp(`^${escapeRegExp(nPre)}(\\d+)${escapeRegExp(nSuf)}$`));
+    if (numMatch && numMatch[1]) {
+      return t(targetLocale, 'step.defaultStepTitle', { num: numMatch[1] });
+    }
+  }
+
+  return title;
 }

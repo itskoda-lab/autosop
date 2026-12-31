@@ -7,7 +7,7 @@ import {
   type SessionRecord,
   type StepRecord,
 } from '../../types';
-import { t } from '../i18n';
+import { localizeAutoStepTitle, t } from '../i18n';
 import { blobToDataUrl, renderStepImage } from '../capture/imageUtils';
 
 function formatDateTime(ts: number): string {
@@ -47,7 +47,8 @@ export function buildMarkdownContent(
 
   steps.forEach((step, idx) => {
     const num = idx + 1;
-    lines.push(`## ${num}. ${step.title}`);
+    const stepTitle = localizeAutoStepTitle(step.title, locale);
+    lines.push(`## ${num}. ${stepTitle}`);
     lines.push('');
     if (step.description.trim()) {
       lines.push(step.description.trim());
@@ -67,7 +68,7 @@ export function buildMarkdownContent(
 
     const ref = imageRefs[idx];
     if (ref) {
-      const alt = t(locale, 'card.imgAlt', { num, title: step.title });
+      const alt = t(locale, 'card.imgAlt', { num, title: stepTitle });
       lines.push(`![${alt}](${ref})`);
       lines.push('');
     }

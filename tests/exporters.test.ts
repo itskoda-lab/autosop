@@ -184,7 +184,7 @@ describe('exporters', () => {
     const md = buildMarkdownContent(sampleSession, stepsWithPng, ['images/step-01.png'], opts, 'en');
     expect(md).toContain('Start URL: `https://example.com/admin?token=REDACTED`');
     expect(md).toContain('3 auto-redacted');
-    expect(md).toContain('Generated 100% locally by AutoSOP');
+    expect(md).toContain('Generated locally by AutoSOP');
 
     const html = buildOfflineHtml(sampleSession, stepsWithPng, ['data:image/png;base64,AAAA'], {
       displayOptions: opts,
@@ -193,7 +193,7 @@ describe('exporters', () => {
     expect(html).toContain('<html lang="en">');
     expect(html).toContain('Start URL:');
     expect(html).toContain('3 auto-redacted');
-    expect(html).toContain('Generated 100% locally by AutoSOP');
+    expect(html).toContain('Generated locally by AutoSOP');
 
     const docxBlob = await exportWordDocx(sampleSession, stepsWithPng, opts, 'en');
     const zip = await JSZip.loadAsync(await docxBlob.arrayBuffer());
@@ -202,7 +202,7 @@ describe('exporters', () => {
     expect(docXml).toContain('Step 01');
     expect(docXml).toContain('3 auto-redacted');
     expect(docXml).toContain('Start URL:');
-    expect(footerXml).toContain('Generated 100% locally by AutoSOP');
+    expect(footerXml).toContain('Generated locally by AutoSOP');
     expect(footerXml).toContain('Page ');
   });
 });

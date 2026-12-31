@@ -6,7 +6,7 @@ import {
   type SessionRecord,
   type StepRecord,
 } from '../../types';
-import { t } from '../i18n';
+import { localizeAutoStepTitle, t } from '../i18n';
 import { blobToDataUrl, renderStepImage } from '../capture/imageUtils';
 
 export function escapeHtml(raw: string): string {
@@ -57,7 +57,8 @@ export function buildOfflineHtml(
   const stepsHtml = steps
     .map((step, idx) => {
       const num = idx + 1;
-      const stepTitle = escapeHtml(step.title);
+      const localizedTitle = localizeAutoStepTitle(step.title, locale);
+      const stepTitle = escapeHtml(localizedTitle);
       const stepDesc = step.description.trim()
         ? `<p class="step-desc">${escapeHtml(step.description.trim()).replace(/\n/g, '<br />')}</p>`
         : '';
@@ -74,7 +75,7 @@ export function buildOfflineHtml(
           ? `<div class="step-meta">${redactChip}${urlLine}</div>`
           : '';
       const imgSrc = imageDataUrls[idx];
-      const imgAlt = escapeHtml(t(locale, 'card.imgAlt', { num, title: step.title }));
+      const imgAlt = escapeHtml(t(locale, 'card.imgAlt', { num, title: localizedTitle }));
       const imgHtml = imgSrc
         ? `<div class="shot-wrap"><img src="${escapeHtml(imgSrc)}" alt="${imgAlt}" decoding="sync" /></div>`
         : '';

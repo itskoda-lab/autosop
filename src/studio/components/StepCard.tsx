@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { DisplayOptions, Locale, StepRecord } from '../../types';
-import { t } from '../../core/i18n';
+import { localizeAutoStepTitle, t } from '../../core/i18n';
 import { isValidCrop, renderStepImage } from '../../core/capture/imageUtils';
 
 interface StepCardProps {
@@ -58,8 +58,9 @@ export function StepCard({
   onDrop,
   onDragEnd,
 }: StepCardProps) {
+  const displayTitle = localizeAutoStepTitle(step.title, locale);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [localTitle, setLocalTitle] = useState(step.title);
+  const [localTitle, setLocalTitle] = useState(displayTitle);
   const [localDesc, setLocalDesc] = useState(step.description);
   const [pickingMarker, setPickingMarker] = useState(false);
 
@@ -75,8 +76,8 @@ export function StepCard({
   }, [pickingMarker]);
 
   useEffect(() => {
-    setLocalTitle(step.title);
-  }, [step.title]);
+    setLocalTitle(localizeAutoStepTitle(step.title, locale));
+  }, [step.title, locale]);
 
   useEffect(() => {
     setLocalDesc(step.description);
@@ -159,7 +160,7 @@ export function StepCard({
               const trimmed =
                 localTitle.trim() || t(locale, 'step.defaultStepTitle', { num: index + 1 });
               setLocalTitle(trimmed);
-              if (trimmed !== step.title) {
+              if (trimmed !== displayTitle) {
                 onUpdate(step.id, { title: trimmed });
               }
             }}
@@ -325,7 +326,7 @@ export function StepCard({
             <>
               <img
                 src={imageUrl}
-                alt={t(locale, 'card.imgAlt', { num: index + 1, title: step.title })}
+                alt={t(locale, 'card.imgAlt', { num: index + 1, title: displayTitle })}
                 className="block w-full h-auto select-none"
                 draggable={false}
                 onClick={(e) => {

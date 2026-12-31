@@ -14,7 +14,7 @@
   <p>
     <a href="https://chromewebstore.google.com/detail/autosop-auto-sop-builder/obccolbnmplojolanlnfakjbgpkaepep"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-Available-4285F4?logo=googlechrome&logoColor=white" /></a>
     <a href="https://microsoftedge.microsoft.com/addons/detail/demllcllhcdnjeiinhfpbemcfjhhceml"><img alt="Microsoft Edge Add-ons" src="https://img.shields.io/badge/Edge%20Add--ons-Available-0078D7?logo=microsoftedge&logoColor=white" /></a>
-    <img alt="Offline First" src="https://img.shields.io/badge/Data-100%25%20Local-10b981" />
+    <img alt="Offline First" src="https://img.shields.io/badge/Data-Local%20Only-10b981" />
     <img alt="i18n" src="https://img.shields.io/badge/i18n-English%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0ea5e9" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-slate" />
   </p>
@@ -58,7 +58,7 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
 ## Highlights
 
 ### Core Workflow: Turn Clicks into Ready-to-Share SOPs
-- **Automatic step capture**: Captures each click with a readable title generated from the button/link/input you interacted with (unlimited steps).
+- **Automatic step capture**: Captures each click with a readable title generated from the button/link/input you interacted with (no paid step cap).
 - **Non-obstructing click markers**: Lightweight hollow target ring + compact corner badge keeps button labels readable.
 - **Fast editing & layout control**:
   - Drag and drop to reorder steps, edit titles and notes inline;
@@ -72,8 +72,8 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
 - **Built-in annotator**: Blackout, pixel mosaic, highlight box, arrow, free crop, and **Smart Zoom (1.5x / 2x click focus)** right inside Studio—non-destructive and undoable.
 
 ### Nice-to-Have Extras: Built-in Privacy & Bilingual UI
-- **Auto-redact before capture**: Automatically blurs emails, phone numbers, IDs, card numbers, API keys/tokens, internal IPs, and password fields without breaking the page DOM. Also includes **Pick Blur** (click any element to blur/unblur and remember per domain).
-- **100% local, zero uploads**: Everything stays in your browser (`IndexedDB` & `chrome.storage.local`). No account, no cloud, no analytics.
+- **Auto-redact before capture**: Automatically blurs common emails, phone numbers, IDs, card numbers, API keys/tokens, internal IPs, and password fields without altering the page DOM (please review before sharing). Also includes **Pick Blur** (click any element to blur/unblur and remember per domain).
+- **Local-first, no cloud uploads**: Everything stays in your browser (`IndexedDB` & `chrome.storage.local`). No account, no cloud, no analytics.
 - **English & Simplified Chinese**: Auto-detects browser language with one-click live switching across the popup, Studio, floating bar, and exported documents.
 
 <p align="center">
@@ -85,10 +85,10 @@ Click **Done** → tweak titles, notes, or annotations in the local Studio → e
 
 ## How AutoSOP Compares
 
-| Feature | **AutoSOP (Open Source)** | Cloud Tools (e.g., Scribe / Tango) |
+| Feature | **AutoSOP (Open Source)** | Typical Cloud SOP Tools |
 | :--- | :---: | :---: |
-| **Pricing & Step Limits** | **100% Free, unlimited steps** | Paid subscriptions for Pro exports & features |
-| **Data Privacy** | **100% Local, zero cloud uploads** | Screenshots & steps uploaded to cloud servers |
+| **Pricing & Step Limits** | **Free & open source, no paid step cap** | Paid subscriptions for Pro exports & features |
+| **Data Privacy** | **Local storage, no cloud uploads** | Screenshots & steps uploaded to cloud servers |
 | **Account Required** | **No account, no telemetry** | Sign-up & login required |
 | **Word / PDF / MD / HTML Export** | **All free & offline** | `.docx` & branded PDF often paywalled |
 | **Pre-Capture Auto-Redaction** | **Built-in free + per-site Pick Blur** | Often Pro-only or manual post-blur |
