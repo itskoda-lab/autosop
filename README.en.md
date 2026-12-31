@@ -108,7 +108,7 @@ AutoSOP is now live on both the **Chrome Web Store** and **Microsoft Edge Add-on
 <details>
 <summary><b>Option 2: Offline ZIP (Manual Load)</b></summary>
 
-1. Download **`AutoSOP-v0.1.0.zip`** from **[Releases](https://github.com/itskoda-lab/autosop/releases/latest)** and extract the `dist` folder.
+1. Download **`AutoSOP-v0.1.1.zip`** from **[Releases](https://github.com/itskoda-lab/autosop/releases/latest)** and extract the `dist` folder.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted `dist` folder.
